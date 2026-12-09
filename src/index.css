@@ -1,0 +1,12 @@
+body {
+  margin: 0;
+  font-family: 'Kanit', sans-serif;
+  background: #06080e;
+  color: #e7eaee;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
