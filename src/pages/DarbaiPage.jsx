@@ -2,14 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import ProjectsGrid from '../components/ProjectsGrid';
-import { projectCategories, projects } from '../data/projects';
+import { projectCategories, projectsByLanguage } from '../data/projects';
 import { statItems } from '../data/siteContent';
+import { useLanguage } from '../LanguageContext';
 import '../styles/darbai.css';
 
-const filters = [{ id: 'all', label: 'Visi' }, ...projectCategories];
+const filters = ['all', ...projectCategories];
 
 function DarbaiPage() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const { language, text } = useLanguage();
+  const projects = projectsByLanguage[language];
+  const { catalog } = text;
   const visibleProjects = activeFilter === 'all'
     ? projects
     : projects.filter(({ category }) => category === activeFilter);
@@ -22,9 +26,9 @@ function DarbaiPage() {
         <div className="container-xxl">
           <section className="darbai-hero">
             <div className="darbai-hero-left">
-              <h1>Mano <span>darbai</span></h1>
-              <div className="darbai-filters" role="group" aria-label="Projektų kategorijos">
-                {filters.map(({ id, label }) => (
+              <h1>{catalog.titleStart} <span>{catalog.titleEnd}</span></h1>
+              <div className="darbai-filters" role="group" aria-label={catalog.categories}>
+                {filters.map((id) => (
                   <button
                     key={id}
                     className={`filter-btn ${activeFilter === id ? 'is-active' : ''}`}
@@ -32,23 +36,23 @@ function DarbaiPage() {
                     aria-pressed={activeFilter === id}
                     onClick={() => setActiveFilter(id)}
                   >
-                    {label}
+                    {catalog.filters[id]}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="darbai-count" aria-live="polite">Projektai ({visibleProjects.length})</div>
+            <div className="darbai-count" aria-live="polite">{catalog.count} ({visibleProjects.length})</div>
           </section>
 
           <ProjectsGrid projects={visibleProjects} />
 
           <section className="darbai-footer">
-            <Link to="/apie" className="more-btn">Daugiau apie mane</Link>
+            <Link to="/apie" className="more-btn">{text.moreAbout}</Link>
             <div className="stats">
-              {statItems.map(({ value, label }) => (
-                <div className="stat" key={label}>
+              {statItems.map(({ value, id }) => (
+                <div className="stat" key={id}>
                   <strong>{value}</strong>
-                  <span>{label}</span>
+                  <span>{text.stats[id]}</span>
                 </div>
               ))}
             </div>

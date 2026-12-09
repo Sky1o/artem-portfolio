@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
-import { projectPath, projects } from '../data/projects';
-
-const columns = [0, 1].map((column) => projects.filter((_, index) => index % 2 === column));
+import { projectPath, projectsByLanguage } from '../data/projects';
+import { useLanguage } from '../LanguageContext';
 
 function WorkStrip() {
+  const { language } = useLanguage();
+  const projects = projectsByLanguage[language];
+  const columns = [0, 1].map((column) => projects.filter((_, index) => index % 2 === column));
+
   return (
     <div className="work-strip">
       {columns.map((column, index) => (

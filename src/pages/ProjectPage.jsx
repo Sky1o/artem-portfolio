@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import Header from '../components/Header';
-import { projects } from '../data/projects';
+import { projectsByLanguage } from '../data/projects';
+import { useLanguage } from '../LanguageContext';
 import '../styles/project.css';
 
-function ProjectGallery({ title, images, portrait }) {
+function ProjectGallery({ title, images, portrait, openImage }) {
   const columns = images.length === 3 ? 3 : 2;
   const rows = Array.from({ length: Math.ceil(images.length / columns) }, (_, index) =>
     images.slice(index * columns, (index + 1) * columns)
@@ -28,7 +29,7 @@ function ProjectGallery({ title, images, portrait }) {
                   href={src}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Atidaryti visą vaizdą – ${alt}`}
+                  aria-label={`${openImage} – ${alt}`}
                 >
                   <img src={src} alt={alt} loading="lazy" />
                 </a>
@@ -42,14 +43,14 @@ function ProjectGallery({ title, images, portrait }) {
   );
 }
 
-function GeometryNodes({ src, alt, description }) {
+function GeometryNodes({ src, alt, description, openGraph }) {
   return (
     <section className="project-gallery project-geometry">
       <h2>Geometry Nodes</h2>
       <p>{description}</p>
       <a className="project-geometry-link" href={src} target="_blank" rel="noreferrer">
         <img className="project-geometry-image" src={src} alt={alt} loading="lazy" />
-        <span>Atidaryti visą mazgų schemą <span aria-hidden="true">↗</span></span>
+        <span>{openGraph} <span aria-hidden="true">↗</span></span>
       </a>
     </section>
   );
@@ -57,13 +58,14 @@ function GeometryNodes({ src, alt, description }) {
 
 function ProjectPage() {
   const { slug } = useParams();
-  const project = projects.find((item) => item.slug === slug);
+  const { language, text } = useLanguage();
+  const project = projectsByLanguage[language].find((item) => item.slug === slug);
 
   return (
     <div className="project-page">
       <Header />
       <main className="project-main">
-        <Link to="/darbai" className="project-back">← Visi darbai</Link>
+        <Link to="/darbai" className="project-back">← {text.project.allWorks}</Link>
 
         {project ? (
           <>
@@ -71,7 +73,7 @@ function ProjectPage() {
               <div className="project-copy">
                 <h1>{project.title}</h1>
                 <p className="project-subtitle">{project.subtitle}</p>
-                <ul className="project-tags" aria-label="Įrankiai ir įgūdžiai">
+                <ul className="project-tags" aria-label={text.project.skills}>
                   {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
                 {project.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -87,7 +89,7 @@ function ProjectPage() {
                   playsInline
                   preload="none"
                 >
-                  <a href={project.video.src}>Atidaryti vaizdo įrašą</a>
+                  <a href={project.video.src}>{text.project.openVideo}</a>
                 </video>
               ) : (
                 <img
@@ -98,11 +100,18 @@ function ProjectPage() {
               )}
             </div>
 
-            {project.geometryNodes && <GeometryNodes {...project.geometryNodes} />}
-            {project.galleries.map((gallery) => <ProjectGallery key={gallery.title} {...gallery} portrait={project.portrait} />)}
+            {project.geometryNodes && <GeometryNodes {...project.geometryNodes} openGraph={text.project.openGraph} />}
+            {project.galleries.map((gallery) => (
+              <ProjectGallery
+                key={gallery.images[0].src}
+                {...gallery}
+                portrait={project.portrait}
+                openImage={text.project.openImage}
+              />
+            ))}
           </>
         ) : (
-          <h1>Projektas nerastas</h1>
+          <h1>{text.project.missing}</h1>
         )}
       </main>
       <footer className="portfolio-footer">© 2026 Artem Lobkov</footer>

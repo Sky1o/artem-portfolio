@@ -4,8 +4,11 @@ import instaIcon from '../insta.svg';
 import fbIcon from '../fb.svg';
 import tgIcon from '../tg.svg';
 import { socialLinks } from '../data/siteContent';
+import { useLanguage } from '../LanguageContext';
 
 function SusisiekimePage() {
+  const { text: { contact, contactPage } } = useLanguage();
+
   return (
     <div className="susisiekime-page">
       <Header />
@@ -13,11 +16,9 @@ function SusisiekimePage() {
       <main className="susisiekime-main">
         <section className="susisiekime-hero">
           <div className="susisiekime-left">
-            <div className="section-label">Kontaktai</div>
-            <h1 className="susisiekime-title">Susisiekime</h1>
-            <p className="susisiekime-description">
-              Turite projektą ar idėją? Rašykite — aptarsime viską ir sukursime kažką įdomaus kartu.
-            </p>
+            <div className="section-label">{contactPage.label}</div>
+            <h1 className="susisiekime-title">{contact}</h1>
+            <p className="susisiekime-description">{contactPage.description}</p>
 
             <div className="contact-list">
               <a className="contact-card" href={socialLinks.telegram} target="_blank" rel="noreferrer">
@@ -53,31 +54,31 @@ function SusisiekimePage() {
           </div>
 
           <div className="susisiekime-right">
-            <div className="form-title">Arba parašykite čia</div>
+            <div className="form-title">{contactPage.form}</div>
             <form className="contact-form">
               <label>
-                VARDAS
-                <input type="text" placeholder="Jūsų vardas" />
+                {contactPage.name}
+                <input type="text" placeholder={contactPage.namePlaceholder} />
               </label>
 
               <div className="form-row">
                 <label>
-                  EL. PAŠTAS
-                  <input type="email" placeholder="email@pvz.lt" />
+                  {contactPage.email}
+                  <input type="email" placeholder={contactPage.emailPlaceholder} />
                 </label>
                 <label>
-                  TEMA
-                  <input type="text" placeholder="3D Modelis..." />
+                  {contactPage.subject}
+                  <input type="text" placeholder={contactPage.subjectPlaceholder} />
                 </label>
               </div>
 
               <label className="textarea-label">
-                ŽINUTĖ
-                <textarea placeholder="Papasakokite apie projektą..."></textarea>
+                {contactPage.message}
+                <textarea placeholder={contactPage.messagePlaceholder} />
               </label>
 
               <button type="submit" className="submit-btn">
-                Siųsti laišką
+                {contactPage.send}
               </button>
             </form>
           </div>

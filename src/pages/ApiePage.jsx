@@ -5,8 +5,11 @@ import instaIcon from '../insta.svg';
 import fbIcon from '../fb.svg';
 import tgIcon from '../tg.svg';
 import { skillTags, socialLinks, statItems } from '../data/siteContent';
+import { useLanguage } from '../LanguageContext';
 
 function ApiePage() {
+  const { text } = useLanguage();
+
   return (
     <div className="apie-page">
       <Header />
@@ -14,14 +17,8 @@ function ApiePage() {
       <main className="apie-main">
         <section className="apie-hero">
           <div className="apie-left">
-            <h1>Apie mane</h1>
-
-            <p>
-              Esu Artem Lobkov, multimedijos ir kompiuterinio dizaino studentas. Specializuojuosi 3D modeliavime. Studijų projektams su „Blender“ kūriau objektus, kuriuos panaudojau žaidimuose.
-            </p>
-            <p>
-              Projektuoju žaidimų lygius, kuriu temines scenas ir tekstūruoju objektus. Dauguma mano darbų yra „low-poly“ stiliaus. Šiuo metu ieškau praktikos, kurioje galėčiau prisidėti prie 3D aplinkų ar žaidimų kūrimo.
-            </p>
+            <h1>{text.about}</h1>
+            {text.aboutBio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
             <div className="apie-tags">
               {skillTags.map((tag) => (
@@ -31,7 +28,7 @@ function ApiePage() {
 
             <div className="apie-actions">
               <Link to="/darbai" className="primary-btn text-decoration-none">
-                Peržiūrėti darbus
+                {text.viewWorks}
               </Link>
 
               <div className="social-group">
@@ -49,10 +46,10 @@ function ApiePage() {
           </div>
 
           <aside className="apie-stats">
-            {statItems.map((item) => (
-              <div key={item.label} className="stat-item">
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
+            {statItems.map(({ id, value }) => (
+              <div key={id} className="stat-item">
+                <strong>{value}</strong>
+                <span>{text.stats[id]}</span>
               </div>
             ))}
           </aside>

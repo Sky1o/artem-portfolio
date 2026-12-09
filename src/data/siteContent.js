@@ -1,8 +1,8 @@
 import { projects } from './projects';
 
 export const navItems = [
-  { label: 'Darbai', href: '/darbai' },
-  { label: 'Apie mane', href: '/apie' }
+  { id: 'works', href: '/darbai' },
+  { id: 'about', href: '/apie' }
 ];
 
 export const skillTags = ['BLENDER', 'UNITY', 'ADOBE AI', 'CODEX'];
@@ -14,8 +14,8 @@ export const socialLinks = {
 };
 
 export const statItems = [
-  { value: projects.length, label: 'Projektų' },
-  { value: skillTags.length, label: 'Įrankių' },
-  { value: '3', label: 'Metų patirtis' }
+  { value: projects.length, id: 'projects' },
+  { value: skillTags.length, id: 'tools' },
+  { value: '3', id: 'experience' }
 ];
 

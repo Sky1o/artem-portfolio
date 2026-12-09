@@ -39,6 +39,7 @@ main {
   min-height: 86px;
   background: rgba(17, 17, 17, 0.95);
   padding: 0 28px;
+  gap: 8px;
   border-bottom: 1px solid var(--gray-2);
 }
 
@@ -94,6 +95,25 @@ main {
 
 .header-nav {
   gap: 30px;
+}
+
+.language-btn {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--gray-1);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.language-btn:hover,
+.language-btn:focus-visible {
+  background: var(--gray-2);
+  border-color: var(--white);
 }
 
 .nav-link-item {
@@ -627,6 +647,13 @@ main {
     padding: 7px 10px;
   }
 
+  .language-btn {
+    min-width: 32px;
+    min-height: 32px;
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+
   .content-inner {
     padding: 38px 14px 18px;
   }
@@ -698,5 +725,29 @@ main {
 
   .portfolio-footer {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-shell {
+    padding-inline: 10px;
+  }
+
+  .brand-logo-frame {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-nav {
+    gap: 4px;
+  }
+
+  .contact-btn {
+    padding-inline: 7px;
+  }
+
+  .contact-btn > span {
+    display: none;
   }
 }

@@ -4,8 +4,11 @@ import fbIcon from '../fb.svg';
 import instaIcon from '../insta.svg';
 import tgIcon from '../tg.svg';
 import { skillTags, socialLinks, statItems } from '../data/siteContent';
+import { useLanguage } from '../LanguageContext';
 
 function HeroSection() {
+  const { text } = useLanguage();
+
   return (
     <section id="top" className="hero-section">
       <div className="hero-shell row g-0">
@@ -18,20 +21,17 @@ function HeroSection() {
                   <animate attributeName="opacity" values="0.4;1;0.4" dur="1.3s" repeatCount="indefinite" />
                 </circle>
               </svg>
-              Ieškau praktikos
+              {text.home.availability}
             </span>
 
             <h1>
               <span className="title-main">3D </span>
-              <span className="title-muted">Modeliuotojas</span>
+              <span className="title-muted">{text.home.role}</span>
               <br />
-              <span className="title-main">&amp; Dizaineris</span>
+              <span className="title-main">&amp; {text.home.designer}</span>
             </h1>
 
-            <p>
-              Kuriu skaitmeninius pasaulius naudodamas Blender ir Unity.
-              Multimedijos ir kompiuterinio dizaino studentas, VGTU.
-            </p>
+            <p>{text.home.introduction}</p>
 
             <div className="tags-wrap">
               {skillTags.map((tag) => (
@@ -39,14 +39,11 @@ function HeroSection() {
               ))}
             </div>
 
-            <p className="about-description" id="works">
-              Esu Artem Lobkov. Modeliuoju 3D objektus, kuriu tekstūras ir projektuoju žaidimų lygius.
-              Daugiausia dirbu „low-poly“ stiliumi ir ieškau praktikos, kurioje galėčiau prisidėti prie 3D aplinkų ar žaidimų kūrimo.
-            </p>
+            <p className="about-description" id="works">{text.home.bio}</p>
 
             <div className="actions-row">
               <Link to="/darbai" className="primary-btn text-decoration-none">
-                Peržiūrėti darbus
+                {text.viewWorks}
               </Link>
             </div>
 
@@ -54,7 +51,7 @@ function HeroSection() {
               <div className="about-actions">
                 <div className="button-with-icons">
                   <Link to="/apie" className="secondary-btn text-decoration-none">
-                    Daugiau apie mane
+                    {text.moreAbout}
                   </Link>
 
                   <a className="social-btn" href={socialLinks.instagram} aria-label="Instagram">
@@ -69,10 +66,10 @@ function HeroSection() {
                 </div>
 
                 <div className="stats-wrap">
-                  {statItems.map((item) => (
-                    <div key={item.label} className="stat-item">
-                      <strong>{item.value}</strong>
-                      <span>{item.label}</span>
+                  {statItems.map(({ id, value }) => (
+                    <div key={id} className="stat-item">
+                      <strong>{value}</strong>
+                      <span>{text.stats[id]}</span>
                     </div>
                   ))}
                 </div>
