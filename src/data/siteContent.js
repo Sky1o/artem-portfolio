@@ -7,10 +7,17 @@ export const navItems = [
 
 export const skillTags = ['BLENDER', 'UNITY', 'ADOBE AI', 'CODEX'];
 
+export const contactEmail = 'artem.lobkov@stud.vilniustech.lt';
+
+export const socialHandles = {
+  instagram: 'imnot_skylo',
+  telegram: 'zavod27'
+};
+
 export const socialLinks = {
-  instagram: 'https://instagram.com/artem_lobkov',
-  facebook: 'https://facebook.com',
-  telegram: 'https://t.me/artem_lobkov'
+  instagram: `https://www.instagram.com/${socialHandles.instagram}/`,
+  facebook: 'https://www.facebook.com/artem.lobkov/',
+  telegram: `https://t.me/${socialHandles.telegram}`
 };
 
 export const statItems = [
