@@ -1,13 +1,23 @@
+import { useHref, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import '../styles/susisiekime.css';
 import instaIcon from '../insta.svg';
 import fbIcon from '../fb.svg';
 import tgIcon from '../tg.svg';
-import { socialLinks } from '../data/siteContent';
+import { contactEmail, socialHandles, socialLinks } from '../data/siteContent';
 import { useLanguage } from '../LanguageContext';
+
+const socialContacts = [
+  { title: 'Telegram', href: socialLinks.telegram, handle: `@${socialHandles.telegram}`, icon: tgIcon },
+  { title: 'Instagram', href: socialLinks.instagram, handle: `@${socialHandles.instagram}`, icon: instaIcon },
+  { title: 'Facebook', href: socialLinks.facebook, handle: 'Artem Lobkov', icon: fbIcon }
+];
 
 function SusisiekimePage() {
   const { text: { contact, contactPage } } = useLanguage();
+  const [searchParams] = useSearchParams();
+  const confirmationPath = useHref('/susisiekime?sent=1');
+  const confirmationUrl = new URL(confirmationPath, window.location.href).href;
 
   return (
     <div className="susisiekime-page">
@@ -21,33 +31,23 @@ function SusisiekimePage() {
             <p className="susisiekime-description">{contactPage.description}</p>
 
             <div className="contact-list">
-              <a className="contact-card" href={socialLinks.telegram} target="_blank" rel="noreferrer">
-                <span className="contact-icon">
-                  <img src={tgIcon} alt="Telegram" />
-                </span>
-                <div>
-                  <div className="contact-title">Telegram</div>
-                  <div className="contact-handle">@artem_lobkov</div>
-                </div>
-              </a>
+              {socialContacts.map(({ title, href, handle, icon }) => (
+                <a key={title} className="contact-card" href={href} target="_blank" rel="noreferrer">
+                  <span className="contact-icon">
+                    <img src={icon} alt="" />
+                  </span>
+                  <div>
+                    <div className="contact-title">{title}</div>
+                    <div className="contact-handle">{handle}</div>
+                  </div>
+                </a>
+              ))}
 
-              <a className="contact-card" href={socialLinks.instagram} target="_blank" rel="noreferrer">
-                <span className="contact-icon">
-                  <img src={instaIcon} alt="Instagram" />
-                </span>
+              <a className="contact-card" href={`mailto:${contactEmail}`}>
+                <span className="contact-icon contact-icon-email" aria-hidden="true">@</span>
                 <div>
-                  <div className="contact-title">Instagram</div>
-                  <div className="contact-handle">@artem_lobkov</div>
-                </div>
-              </a>
-
-              <a className="contact-card" href={socialLinks.facebook} target="_blank" rel="noreferrer">
-                <span className="contact-icon">
-                  <img src={fbIcon} alt="Facebook" />
-                </span>
-                <div>
-                  <div className="contact-title">Facebook</div>
-                  <div className="contact-handle">Artem Lobkov</div>
+                  <div className="contact-title">{contactPage.emailContact}</div>
+                  <div className="contact-handle">{contactEmail}</div>
                 </div>
               </a>
             </div>
@@ -55,26 +55,31 @@ function SusisiekimePage() {
 
           <div className="susisiekime-right">
             <div className="form-title">{contactPage.form}</div>
-            <form className="contact-form">
+            {searchParams.get('sent') === '1' && (
+              <p className="contact-confirmation" role="status">{contactPage.sent}</p>
+            )}
+            <form className="contact-form" action={`https://formsubmit.co/${contactEmail}`} method="post">
+              <input type="hidden" name="_next" value={confirmationUrl} />
+              <input type="hidden" name="_subject" value="Portfolio contact form" />
               <label>
                 {contactPage.name}
-                <input type="text" placeholder={contactPage.namePlaceholder} />
+                <input type="text" name="name" autoComplete="name" placeholder={contactPage.namePlaceholder} />
               </label>
 
               <div className="form-row">
                 <label>
                   {contactPage.email}
-                  <input type="email" placeholder={contactPage.emailPlaceholder} />
+                  <input type="email" name="email" autoComplete="email" placeholder={contactPage.emailPlaceholder} required />
                 </label>
                 <label>
                   {contactPage.subject}
-                  <input type="text" placeholder={contactPage.subjectPlaceholder} />
+                  <input type="text" name="subject" placeholder={contactPage.subjectPlaceholder} />
                 </label>
               </div>
 
               <label className="textarea-label">
                 {contactPage.message}
-                <textarea placeholder={contactPage.messagePlaceholder} />
+                <textarea name="message" placeholder={contactPage.messagePlaceholder} required />
               </label>
 
               <button type="submit" className="submit-btn">
