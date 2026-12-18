@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useHref, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import '../styles/susisiekime.css';
@@ -14,62 +14,33 @@ const socialContacts = [
   { title: 'Facebook', href: socialLinks.facebook, handle: 'Artem Lobkov', icon: fbIcon }
 ];
 
-const formMessages = {
-  lt: {
-    sending: 'Siunčiama…',
-    unconfirmed: 'Nepavyko patvirtinti, kad žinutė išsiųsta. Galite susisiekti el. paštu.'
-  },
-  en: {
-    sending: 'Sending…',
-    unconfirmed: 'Delivery could not be confirmed. You can contact me by email.'
-  }
-};
+const sendingLabels = { lt: 'Siunčiama…', en: 'Sending…' };
 
 function SusisiekimePage() {
   const { language, text: { contact, contactPage } } = useLanguage();
   const [searchParams] = useSearchParams();
   const confirmationPath = useHref('/susisiekime?sent=1');
   const confirmationUrl = new URL(confirmationPath, window.location.href).href;
-  const [delivery, setDelivery] = useState('idle');
-  const requestInProgress = useRef(false);
-  const isSending = delivery === 'sending';
-  const messages = formMessages[language];
-  const showConfirmation = delivery === 'sent' || (delivery === 'idle' && searchParams.get('sent') === '1');
+  const [isSending, setIsSending] = useState(false);
+  const sendLabel = isSending ? sendingLabels[language] : contactPage.send;
+  const showConfirmation = !isSending && searchParams.get('sent') === '1';
 
-  async function sendMessage(event) {
-    event.preventDefault();
-    if (requestInProgress.current) return;
-
-    const form = event.currentTarget;
-    const fields = new URLSearchParams(new FormData(form));
-    fields.delete('_next');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 90000);
-
-    requestInProgress.current = true;
-    setDelivery('sending');
-
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: fields,
-        signal: controller.signal
-      });
-      const { success } = await response.json();
-      if (!response.ok || String(success) !== 'true') {
-        setDelivery('unconfirmed');
-        return;
-      }
-
-      form.reset();
-      setDelivery('sent');
-    } catch {
-      setDelivery('unconfirmed');
-    } finally {
-      clearTimeout(timeout);
-      requestInProgress.current = false;
+  useEffect(() => {
+    function resetOnReturn(event) {
+      if (event.persisted) setIsSending(false);
     }
+
+    window.addEventListener('pageshow', resetOnReturn);
+    return () => window.removeEventListener('pageshow', resetOnReturn);
+  }, []);
+
+  function sendMessage(event) {
+    if (isSending) {
+      event.preventDefault();
+      return;
+    }
+
+    setIsSending(true);
   }
 
   return (
@@ -111,9 +82,6 @@ function SusisiekimePage() {
             {showConfirmation && (
               <p className="contact-confirmation" role="status">{contactPage.sent}</p>
             )}
-            {delivery === 'unconfirmed' && (
-              <p className="contact-confirmation text-warning" role="alert">{messages.unconfirmed}</p>
-            )}
             <form className="contact-form" action={`https://formsubmit.co/${contactEmail}`} method="post" onSubmit={sendMessage}>
               <input type="hidden" name="_captcha" value="false" />
               <input type="text" name="_honey" autoComplete="off" hidden />
@@ -140,9 +108,9 @@ function SusisiekimePage() {
                 <textarea name="message" placeholder={contactPage.messagePlaceholder} readOnly={isSending} required />
               </label>
 
-              <button type="submit" className="submit-btn" disabled={isSending}>
+              <button type="submit" className="submit-btn" disabled={isSending} aria-label={sendLabel}>
                 {isSending && <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />}
-                <span role="status">{isSending ? messages.sending : contactPage.send}</span>
+                <span role="status">{sendLabel}</span>
               </button>
             </form>
           </div>
