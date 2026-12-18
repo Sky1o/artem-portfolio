@@ -59,6 +59,8 @@ function SusisiekimePage() {
               <p className="contact-confirmation" role="status">{contactPage.sent}</p>
             )}
             <form className="contact-form" action={`https://formsubmit.co/${contactEmail}`} method="post">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" autoComplete="off" hidden />
               <input type="hidden" name="_next" value={confirmationUrl} />
               <input type="hidden" name="_subject" value="Portfolio contact form" />
               <label>
