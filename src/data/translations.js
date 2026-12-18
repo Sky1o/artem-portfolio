@@ -41,12 +41,14 @@ export const translations = {
       name: 'VARDAS',
       namePlaceholder: 'Jūsų vardas',
       email: 'EL. PAŠTAS',
+      emailContact: 'El. paštas',
       emailPlaceholder: 'email@pvz.lt',
       subject: 'TEMA',
       subjectPlaceholder: '3D Modelis...',
       message: 'ŽINUTĖ',
       messagePlaceholder: 'Papasakokite apie projektą...',
-      send: 'Siųsti laišką'
+      send: 'Siųsti laišką',
+      sent: 'Ačiū, jūsų žinutė išsiųsta.'
     }
   },
   en: {
@@ -91,12 +93,14 @@ export const translations = {
       name: 'NAME',
       namePlaceholder: 'Your name',
       email: 'EMAIL',
+      emailContact: 'Email',
       emailPlaceholder: 'you@example.com',
       subject: 'SUBJECT',
       subjectPlaceholder: '3D model...',
       message: 'MESSAGE',
       messagePlaceholder: 'Tell me about your project...',
-      send: 'Send message'
+      send: 'Send message',
+      sent: 'Thanks, your message has been sent.'
     }
   }
 };
