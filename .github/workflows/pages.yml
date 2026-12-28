@@ -25,19 +25,21 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: v2/package-lock.json
       - name: Configure GitHub Pages
-        id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm test -- --watchAll=false --runInBand
+        working-directory: v2
       - run: npm run build
+        working-directory: v2
+      - run: npm test
+        working-directory: v2
         env:
-          PUBLIC_URL: ${{ steps.pages.outputs.base_path || '/' }}
-          REACT_APP_GITHUB_PAGES: 'true'
+          CHROME: /usr/bin/google-chrome
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: build
+          path: v2/dist
 
   deploy:
     needs: build
