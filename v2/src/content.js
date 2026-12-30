@@ -1,6 +1,7 @@
 import projects from './projects.json'
 
 export const total = projects.length
+export const pageSize = 4
 export const number = n => String(n).padStart(2, '0')
 export const cycle = (i, length = total) => (i + length) % length
 export const email = 'artem.lobkov@stud.vilniustech.lt'
@@ -16,7 +17,7 @@ const copy = {
     artist:'3D artist', designer:'Game designer', selected:'Selected works', prev:'Previous', next:'Next',
     grid:'Grid', list:'List', all:'All works', play:'Play video', expand:'Enlarge image', info:'Project info',
     cv:'Download CV', copy:'Copy email', copied:'Email copied', details:'Scroll for details',
-    roles:['Visual identity','3D animation','Level design','3D interior','Game art','3D environment','Character design','3D modelling'],
+    roles:['Visual identity','3D animation','Level design','3D interior','Game art','3D environment','Character design','Character design','3D modelling'],
     bio:['I’m Artem Lobkov, a 3D artist and game designer based in Vilnius. I study Multimedia and Computer Design at VILNIUS TECH.',
       'I build low-poly worlds in Blender and Unity. My work ranges from modelling individual props and rigging characters to planning entire racetracks.',
       'I’m looking for an internship in 3D environment art or game development.'],
@@ -27,7 +28,7 @@ const copy = {
     artist:'3D kūrėjas', designer:'Žaidimų dizaineris', selected:'Rinktiniai darbai', prev:'Ankstesnis', next:'Kitas',
     grid:'Tinklelis', list:'Sąrašas', all:'Visi darbai', play:'Leisti vaizdo įrašą', expand:'Padidinti vaizdą', info:'Apie projektą',
     cv:'Atsisiųsti CV', copy:'Kopijuoti el. paštą', copied:'Adresas nukopijuotas', details:'Daugiau informacijos',
-    roles:['Vizualinis identitetas','3D animacija','Lygių dizainas','3D interjeras','Žaidimo aplinka','3D aplinka','Personažo dizainas','3D modeliavimas'],
+    roles:['Vizualinis identitetas','3D animacija','Lygių dizainas','3D interjeras','Žaidimo aplinka','3D aplinka','Personažo dizainas','Personažo dizainas','3D modeliavimas'],
     bio:['Esu Artem Lobkov, 3D kūrėjas ir žaidimų dizaineris iš Vilniaus. Studijuoju multimediją ir kompiuterinį dizainą VILNIUS TECH.',
       'Su „Blender“ ir „Unity“ kuriu „low-poly“ aplinkas. Modeliuoju objektus, kuriu personažų skeletus ir projektuoju lenktynių trasas.',
       'Ieškau praktikos, kurioje galėčiau prisidėti prie 3D aplinkų ar žaidimų kūrimo.'],

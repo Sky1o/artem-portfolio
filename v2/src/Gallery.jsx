@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { cycle, total, number } from './content'
+import { cycle, total, number, pageSize } from './content'
 import { Arrow, Controls, Fitted, Monogram, useArrows, useSwipe } from './UI'
 import Carousel from './Carousel'
 
@@ -59,6 +59,8 @@ function Tile({p}) {
 
 export function Works({works,t,page,setPage,list,setList}) {
   const carousel=useRef(null)
+  const startIndex=page*pageSize
+  const endIndex=Math.min(startIndex+pageSize,total)
   const move=direction=>carousel.current?.scroll(direction)
   useArrows(move)
   return <main className="works">
@@ -77,12 +79,12 @@ export function Works({works,t,page,setPage,list,setList}) {
       </a>)}
     </div> : <>
       <Carousel ref={carousel} initial={page} onChange={setPage}>
-        {[0,4].map(start=><div key={start} className="grid">
-          {works.slice(start,start+4).map(p=><Tile key={p.slug} p={p}/>)}
+        {Array.from({length:Math.ceil(total/pageSize)},(_,i)=>i*pageSize).map(start=><div key={start} className="grid">
+          {works.slice(start,start+pageSize).map(p=><Tile key={p.slug} p={p}/>)}
         </div>)}
       </Carousel>
       <footer className="foot">
-        <span aria-live="polite">{number(page*4+1)} – {number(page*4+4)} / {number(total)}</span>
+        <span aria-live="polite">{number(startIndex+1)}{endIndex>startIndex+1 && ' – '+number(endIndex)} / {number(total)}</span>
         <Controls t={t} move={move}/>
       </footer>
     </>}

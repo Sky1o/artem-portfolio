@@ -122,7 +122,12 @@ header { height:var(--head); padding-top:var(--top); gap:2.4vw; position:relativ
 }
 .still>.arrow,.thumb>.arrow { position:absolute; bottom:1rem; right:1rem; color:white; mix-blend-mode:difference; width:1.5em; height:1.5em }
 .work-0 .still { background:radial-gradient(ellipse at center,#a8a8a8,#484848) }
-.work-6 .still>img { object-fit:contain }
+.work-6 .still>img,.work-7 .still>img,.preview.large.work-7 img { object-fit:contain }
+.work-7 .still,.preview.work-7 { background:#f7f3ef }
+.work-7 .thumb:only-child { background:#dce1fa }
+.grid .tile:only-child { grid-column:2 / span 2 }
+@media (max-width:900px) { .grid .tile:only-child { grid-column:1 / -1 } }
+@media (max-width:650px) { .work-7 .thumb>.arrow { bottom:.45rem; right:.45rem; width:1.15em; height:1.15em } }
 .details { margin:8vw 0 }
 .description,.bio { display:grid; grid-template-columns:43% 1fr; gap:6vw }
 .collection { margin-top:7vw }

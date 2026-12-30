@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import { localize, email, socials } from './content'
+import { localize, email, socials, pageSize } from './content'
 import { Arrow, Fitted, Modal, Monogram } from './UI'
 import { Home, Works } from './Gallery'
 import Project from './Project'
@@ -114,7 +114,7 @@ function App(){
     return ()=>window.removeEventListener('hashchange',navigate)
   },[])
   useEffect(()=>{
-    if(p) setPage(Math.floor(p.i/4))
+    if(p) setPage(Math.floor(p.i/pageSize))
   },[p])
   return <>
     <Header {...content} setLang={setLang} open={open} setOpen={setOpen} reset={()=>setSlide(0)}/>

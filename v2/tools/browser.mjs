@@ -79,7 +79,7 @@ try {
  await check('more',true)
  assert.match(await page.locator('.works .foot').innerText(),/05/)
  await click('.toggle button:last-child')
- assert.equal(await page.locator('.indexList a').count(),8)
+ assert.equal(await page.locator('.indexList a').count(),9)
  await click('.languages button:last-child')
  await check('list-lt',true)
  await click('.contact')
@@ -102,7 +102,8 @@ try {
  await page.evaluate(()=>{location.hash='/works'})
  await page.waitForSelector('.tile')
  const links=await page.locator('.tile').evaluateAll(nodes=>nodes.map(a=>a.href))
- assert.equal(links.length,8)
+ assert.equal(links.length,9)
+ assert.ok(links.includes(url+'#/works/y2k'))
  for(const [i,link] of links.entries()){
    await page.goto(link)
    await page.waitForSelector('.projectFold')
@@ -157,6 +158,30 @@ try {
    await page.goto(url+hash)
    await page.waitForSelector(selector)
  }
+ await page.goto(url+'#/works/y2k')
+ await page.waitForSelector('.project h1:text-is("Y2K")')
+ for (const [lang,heading,role] of [
+   ['lt','Stilizuotas 3D autoportretas','Personažo dizainas'],
+   ['en','Stylised 3D Self-Portrait','Character design']
+ ]) {
+   await click('.languages button[lang="'+lang+'"]')
+   assert.equal(await page.locator('.description h2').textContent(),heading)
+   assert.ok((await page.locator('.projectFold .heading span').textContent()).includes(role))
+   assert.equal(await page.locator('.thumb').count(),3)
+   await click('.still')
+   for(const name of ['portrait','angles','wire','process']){
+     await page.locator('.viewer img[src$="y2k-'+name+'.webp"]').evaluate(img=>img.decode())
+     await page.keyboard.press('ArrowRight')
+   }
+   await page.keyboard.press('Escape')
+ }
+ await click('.projectFold .foot a')
+ await page.waitForSelector('.works')
+ assert.match(await page.locator('.works .foot').innerText(),/05 – 08 \/ 09/)
+ await click('.works .controls button:last-child')
+ await page.waitForFunction(()=>document.querySelector('.works .foot').innerText.includes('09 / 09'))
+ await click('.grid:last-child .tile')
+ await page.waitForSelector('.project.work-8')
  assert.deepEqual(errors,[])
  console.log('Browser checks passed')
 } finally {
