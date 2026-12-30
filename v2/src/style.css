@@ -171,7 +171,8 @@ dialog::backdrop { background:#0003 }
 @keyframes works-up { from { transform:translateY(100vh) } to { transform:translateY(0) } }
 ::view-transition-old(root) { animation:enter .24s ease reverse both }
 ::view-transition-new(root) { animation:enter .45s .14s var(--ease) both }
-.to-works::view-transition-old(root),.to-works::view-transition-new(root) {
+:is(.to-works,.to-home)::view-transition-old(root),
+:is(.to-works,.to-home)::view-transition-new(root) {
   animation-duration:.78s;
   animation-timing-function:cubic-bezier(.76,0,.24,1);
   animation-delay:0s;
@@ -179,6 +180,8 @@ dialog::backdrop { background:#0003 }
 }
 .to-works::view-transition-old(root) { animation-name:home-up; animation-direction:normal; z-index:1 }
 .to-works::view-transition-new(root) { animation-name:works-up }
+.to-home::view-transition-old(root) { animation-name:works-up; animation-direction:reverse }
+.to-home::view-transition-new(root) { animation-name:home-up; animation-direction:reverse; z-index:1 }
 @keyframes home-up { from { transform:translateY(0) } to { transform:translateY(-100vh) } }
 @media(hover:hover) {
   .plus:hover::before { transform:rotate(90deg) }

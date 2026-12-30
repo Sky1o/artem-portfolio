@@ -15,6 +15,7 @@ const languageKey = 'al-portfolio-v2-lang'
 // Keep links shared from the first GitHub Pages version working.
 function currentPath() {
   const hash = location.hash.split('?')[0].replace(/\/$/, '')
+  if (!hash || hash === '#') return '#/'
   if (hash === '#/apie') return '#/about'
   if (hash === '#/susisiekime') return '#/contact'
   return hash.replace(/^#\/darbai(?=\/|$)/, '#/works')
@@ -112,11 +113,13 @@ function App(){
     let activeTransition
     function navigate(){
       const menu=document.querySelector('dialog.menu[open]')
-      const toWorks=document.querySelector('main.home') && currentPath()==='#/works'
+      const target=currentPath()
+      const toWorks=document.querySelector('main.home') && target==='#/works'
+      const toHome=document.querySelector('main.works') && target==='#/'
       const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
       const root=document.documentElement
       activeTransition?.skipTransition()
-      root.classList.remove('to-works')
+      root.classList.remove('to-works','to-home')
       const focusMain=()=>{
         const main=document.querySelector('main')
         main.setAttribute('tabindex','-1')
@@ -139,11 +142,12 @@ function App(){
         return
       }
       if(toWorks) root.classList.add('to-works')
+      if(toHome) root.classList.add('to-home')
       const transition=document.startViewTransition(update)
       activeTransition=transition
       transition.finished.finally(()=>{
         if(activeTransition===transition){
-          root.classList.remove('to-works')
+          root.classList.remove('to-works','to-home')
           activeTransition=null
         }
       })
