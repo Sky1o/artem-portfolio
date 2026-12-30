@@ -82,17 +82,17 @@ header { height:var(--head); padding-top:var(--top); gap:2.4vw; position:relativ
 .preview img { transition:transform .8s var(--ease) }
 .preview video { position:absolute; inset:0; opacity:0; transition:opacity .4s }
 .preview video.visible { opacity:1 }
-.work-0.preview { background:radial-gradient(ellipse at 63% 31%,#92908f,#4a4a4a 84%) }
-.work-0.preview img { width:153%; max-width:none; margin-left:-34%; object-fit:contain }
-.work-1.preview img { object-position:84% 50% }
-.work-2.preview img { object-position:63% 50% }
-.work-6.preview img { object-position:50% 12% }
+.work-logo-projektas.preview { background:radial-gradient(ellipse at 63% 31%,#92908f,#4a4a4a 84%) }
+.work-logo-projektas.preview img { width:153%; max-width:none; margin-left:-34%; object-fit:contain }
+.work-samurajai.preview img { object-position:84% 50% }
+.work-momentum.preview img { object-position:63% 50% }
+.work-personazas.preview img { object-position:50% 12% }
 .preview.large { width:100%; height:100%; position:absolute }
 .preview.large img,.preview.large video { object-fit:cover }
-.preview.large.work-1 img,.work-1.preview video { object-position:85% 50% }
-.work-2.preview video { object-position:63% 50% }
-.preview.large.work-6 { background:none }
-.preview.large.work-6 img { object-fit:contain }
+.preview.large.work-samurajai img,.work-samurajai.preview video { object-position:85% 50% }
+.work-momentum.preview video { object-position:63% 50% }
+.preview.large.work-personazas { background:none }
+.preview.large.work-personazas img { object-fit:contain }
 .caption { gap:.54em; padding:.9em 0 .65em; line-height:1.1; align-items:flex-start }
 .caption svg { margin-left:auto }
 .indexList { padding-bottom:var(--pad) }
@@ -121,13 +121,13 @@ header { height:var(--head); padding-top:var(--top); gap:2.4vw; position:relativ
   max-width:90%;
 }
 .still>.arrow,.thumb>.arrow { position:absolute; bottom:1rem; right:1rem; color:white; mix-blend-mode:difference; width:1.5em; height:1.5em }
-.work-0 .still { background:radial-gradient(ellipse at center,#a8a8a8,#484848) }
-.work-6 .still>img,.work-7 .still>img,.preview.large.work-7 img { object-fit:contain }
-.work-7 .still,.preview.work-7 { background:#f7f3ef }
-.work-7 .thumb:only-child { background:#dce1fa }
+.work-logo-projektas .still { background:radial-gradient(ellipse at center,#a8a8a8,#484848) }
+.work-personazas .still>img,.work-y2k .still>img,.preview.large.work-y2k img { object-fit:contain }
+.work-y2k .still,.preview.work-y2k { background:#f7f3ef }
+.work-y2k .thumb:only-child { background:#dce1fa }
 .grid .tile:only-child { grid-column:2 / span 2 }
 @media (max-width:900px) { .grid .tile:only-child { grid-column:1 / -1 } }
-@media (max-width:650px) { .work-7 .thumb>.arrow { bottom:.45rem; right:.45rem; width:1.15em; height:1.15em } }
+@media (max-width:650px) { .work-y2k .thumb>.arrow { bottom:.45rem; right:.45rem; width:1.15em; height:1.15em } }
 .details { margin:8vw 0 }
 .description,.bio { display:grid; grid-template-columns:43% 1fr; gap:6vw }
 .collection { margin-top:7vw }
@@ -147,8 +147,20 @@ header { height:var(--head); padding-top:var(--top); gap:2.4vw; position:relativ
 body:has(dialog[open]) { overflow:hidden }
 dialog { margin:0; border:none; width:100%; max-width:none; height:100%; max-height:none; padding:0; color:inherit; background:none }
 dialog::backdrop { background:#0003 }
-.menu>div,.viewer[open] { background:var(--bg); width:100%; height:100%; display:flex; flex-direction:column; padding:var(--head) var(--pad) 0; animation:drop .52s var(--ease) }
-.menu>div.leaving { animation:drop .29s ease-in reverse both }
+.menu>div,.viewer[open] { background:var(--bg); width:100%; height:100%; display:flex; flex-direction:column; padding:var(--head) var(--pad) 0 }
+.menu { overflow:hidden }
+.menu::backdrop { background:transparent; transition:background-color .45s }
+.menu:has(.shown)::backdrop { background:#0003 }
+.menu>div { transform:translateY(-100%); transition:transform .49s .12s cubic-bezier(.68,0,.32,1) }
+.menu>div.shown { transform:none; transition:transform .57s var(--ease) }
+.menu nav a { display:block; clip-path:inset(-.17em -.08em 0); padding-inline:.05em }
+.menu nav a:focus-visible { outline-offset:-3px }
+.menu nav span {
+  display:block;
+  transform:translateY(125%);
+  transition:transform .28s calc(var(--reverse)*.04s) cubic-bezier(.55,0,.85,.4)
+}
+.menu .shown nav span { transform:none; transition:transform .51s calc(.21s + var(--row)*.067s) var(--ease) }
 .menu nav { display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; font-size:min(10vw,18svh); line-height:.95 }
 .menu a { transition:color .25s }
 .viewer[open] { color:white; background:#101010; animation:enter .3s ease }
@@ -156,9 +168,18 @@ dialog::backdrop { background:#0003 }
 .viewer>div { flex:1; min-height:0; padding-top:1em; cursor:zoom-out; touch-action:pan-y pinch-zoom }
 .viewer img { width:100%; height:100%; object-fit:contain; animation:enter .35s var(--ease) }
 @keyframes enter { from { opacity:0; translate:0 12px } to { opacity:1; translate:0 0 } }
-@keyframes drop { from { transform:translateY(-100%) } to { transform:none } }
+@keyframes works-down { from { transform:translateY(-100vh) } to { transform:translateY(0) } }
 ::view-transition-old(root) { animation:enter .24s ease reverse both }
 ::view-transition-new(root) { animation:enter .45s .14s var(--ease) both }
+.to-works::view-transition-old(root),.to-works::view-transition-new(root) {
+  animation-duration:.78s;
+  animation-timing-function:cubic-bezier(.76,0,.24,1);
+  animation-delay:0s;
+  mix-blend-mode:normal
+}
+.to-works::view-transition-old(root) { animation-name:home-down; animation-direction:normal; z-index:1 }
+.to-works::view-transition-new(root) { animation-name:works-down }
+@keyframes home-down { from { transform:translateY(0) } to { transform:translateY(100vh) } }
 @media(hover:hover) {
   .plus:hover::before { transform:rotate(90deg) }
   .plus:hover::after { transform:rotate(180deg) }
@@ -247,8 +268,7 @@ dialog::backdrop { background:#0003 }
   .menu nav { font-size:min(14vw,15svh) }
   .menu .foot { justify-content:center }
   .menu .foot { font-size:10px }
-  .menu>div,.menu>div.leaving { animation-name:slide }
-  @keyframes slide { from { transform:translateX(100%) } to { transform:none } }
+  .menu>div:not(.shown) { transform:translateX(100%) }
 }
 @media(max-width:370px) {
   .works .heading h1 { font-size:12.4vw }

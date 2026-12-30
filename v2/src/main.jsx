@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { localize, email, socials, pageSize } from './content'
@@ -36,16 +36,26 @@ function Header({lang,t,setLang,open,setOpen,reset}) {
 
 function Menu({t,close}) {
   const panel=useRef(null)
-  const exit=()=>{
-    if(panel.current.classList.contains('leaving')) return
-    panel.current.classList.add('leaving')
-    setTimeout(close,matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280)
+  useLayoutEffect(()=>{
+    // Commit the offscreen position before starting the staggered entrance.
+    panel.current.getBoundingClientRect()
+    panel.current.classList.add('shown')
+  },[])
+  async function exit(){
+    const node=panel.current
+    if(!node.classList.contains('shown')) return
+    node.classList.remove('shown')
+    const motion=node.getAnimations().find(a=>a.transitionProperty==='transform')
+    if(motion) await motion.finished.catch(()=>{})
+    if(node.isConnected) close()
   }
   return <Modal label={t.menu} close={exit} variant="menu">
     <div ref={panel}>
       <button className="plus close" aria-label={t.close} onClick={exit}/>
       <nav>{pages.map((key,i)=>
-        <a key={key} href={paths[i]} onClick={exit}>{t[key]}</a>)}</nav>
+        <a key={key} href={paths[i]} onClick={exit} style={{'--row':i,'--reverse':pages.length-1-i}}>
+          <span>{t[key]}</span>
+        </a>)}</nav>
       <footer className="foot"><span>Vilnius, LT</span><a href={'mailto:'+email}>{email} <Arrow dir="upRight"/></a></footer>
     </div>
   </Modal>
@@ -99,16 +109,44 @@ function App(){
   },[lang,p,route,t])
   useEffect(()=>{
     history.scrollRestoration='manual'
+    let activeTransition
     function navigate(){
-      const update=()=>{
-        flushSync(()=>{ setOpen(false); setPath(currentPath()) })
-        window.scrollTo(0,0)
-        document.querySelector('main')?.setAttribute('tabindex','-1')
-        document.querySelector('main')?.focus({preventScroll:true})
+      const menu=document.querySelector('dialog.menu[open]')
+      const toWorks=document.querySelector('main.home') && currentPath()==='#/works'
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+      const root=document.documentElement
+      activeTransition?.skipTransition()
+      root.classList.remove('to-works')
+      const focusMain=()=>{
+        const main=document.querySelector('main')
+        main.setAttribute('tabindex','-1')
+        main.focus({preventScroll:true})
       }
-      if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.startViewTransition(update)
-      else update()
+      const update=()=>{
+        flushSync(()=>{ setPath(currentPath()) })
+        window.scrollTo(0,0)
+        if(!menu) focusMain()
+      }
+      if(menu){
+        menu.addEventListener('close',focusMain,{once:true})
+        if(menu.querySelector('.shown')) menu.querySelector('.close').click()
+        update()
+        return
+      }
+      if(reduce) return update()
+      if(!document.startViewTransition) {
+        update()
+        return
+      }
+      if(toWorks) root.classList.add('to-works')
+      const transition=document.startViewTransition(update)
+      activeTransition=transition
+      transition.finished.finally(()=>{
+        if(activeTransition===transition){
+          root.classList.remove('to-works')
+          activeTransition=null
+        }
+      })
     }
     window.addEventListener('hashchange',navigate)
     return ()=>window.removeEventListener('hashchange',navigate)

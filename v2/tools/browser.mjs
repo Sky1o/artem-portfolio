@@ -15,7 +15,7 @@ try {
  await logoPage.goto(url+'#/darbai')
  await logoPage.locator('.languages button:last-child').click()
  await logoPage.locator('.tile').first().click()
- const still=logoPage.locator('.work-0 .still')
+ const still=logoPage.locator('.work-logo-projektas .still')
  await still.waitFor()
  for(const [width,height,reducedMotion] of [[1875,950,'no-preference'],[1366,768,'reduce'],[390,844,'no-preference']]){
    await logoPage.emulateMedia({reducedMotion})
@@ -58,12 +58,15 @@ try {
  await page.mouse.move(1400,130)
  await check('rotate',true)
  await click('.controls button:last-child')
- await page.waitForSelector('.work-1')
+ await page.waitForSelector('.work-y2k')
+ assert.equal(await page.locator('.feature').getAttribute('href'),'#/works/y2k')
  await click('.home .foot a')
+ await page.waitForFunction(()=>!document.documentElement.classList.contains('to-works'))
  await check('works',true)
- await page.hover('.work-1.preview')
+ await page.hover('.work-samurajai.preview')
  await page.waitForSelector('video.visible')
- await click('.grid .tile:nth-child(2)')
+ assert.equal(await page.locator('.grid .tile:nth-child(2)').first().getAttribute('href'),'#/works/y2k')
+ await click('.tile[href="#/works/samurajai"]')
  await check('case',true)
  await click('.poster')
  await page.waitForFunction(()=>document.querySelector('video')?.currentTime>0)
@@ -73,8 +76,13 @@ try {
  await page.keyboard.press('Escape')
  await click('header .plus')
  await check('menu',true)
+ await click('.menu .close')
+ await page.waitForSelector('dialog.menu',{state:'detached'})
+ await click('header .plus')
  await click('dialog nav a:nth-child(2)')
  await page.waitForSelector('.grid')
+ await page.waitForSelector('dialog.menu',{state:'detached'})
+ await page.waitForSelector('main.works:focus')
  await click('.works .controls button:last-child')
  await check('more',true)
  assert.match(await page.locator('.works .foot').innerText(),/05/)
@@ -133,7 +141,7 @@ try {
  await check('laptop',true)
  await page.goto(links[0])
  await check('logoPage',true)
- for (const i of [2,5]) {
+ for (const i of [3,6]) {
    await page.goto(links[i])
    await click('.poster')
    await page.waitForFunction(()=>document.querySelector('video')?.currentTime>0)
@@ -151,7 +159,7 @@ try {
  await page.reload()
  await page.waitForSelector('html[lang=lt]')
  for (const [hash, selector] of [
-   ['#/darbai/momentum','.project.work-2'],
+   ['#/darbai/momentum','.project.work-momentum'],
    ['#/apie','.bio'],
    ['#/susisiekime','.address a[href^="mailto:"]']
  ]){
@@ -177,11 +185,13 @@ try {
  }
  await click('.projectFold .foot a')
  await page.waitForSelector('.works')
- assert.match(await page.locator('.works .foot').innerText(),/05 – 08 \/ 09/)
+ assert.match(await page.locator('.works .foot').innerText(),/01 – 04 \/ 09/)
+ await click('.works .controls button:last-child')
+ await page.waitForFunction(()=>document.querySelector('.works .foot').innerText.includes('05 – 08 / 09'))
  await click('.works .controls button:last-child')
  await page.waitForFunction(()=>document.querySelector('.works .foot').innerText.includes('09 / 09'))
  await click('.grid:last-child .tile')
- await page.waitForSelector('.project.work-8')
+ await page.waitForSelector('.project.work-kiti-projektai')
  assert.deepEqual(errors,[])
  console.log('Browser checks passed')
 } finally {

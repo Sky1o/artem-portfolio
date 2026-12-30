@@ -49,7 +49,7 @@ export default function Project({p,t,works}) {
   const thumb=img=><button key={img.src} className="thumb" onClick={()=>open(img)} aria-label={t.expand+' — '+img.alt}>
     <img loading="lazy" src={img.src} alt={img.alt}/><Arrow dir="upRight"/>
   </button>
-  return <main className={'project work-'+p.i}>
+  return <main className={'project work-'+p.slug}>
     <section className="projectFold">
       <div className="heading">
         <h1 style={{'--letters':p.title.length}}>{p.title}</h1>

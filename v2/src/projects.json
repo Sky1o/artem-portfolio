@@ -24,6 +24,58 @@
     "galleries": []
   },
   {
+    "slug": "y2k",
+    "title": "Y2K",
+    "subtitle": "Stilizuotas 3D autoportretas",
+    "subtitleEn": "Stylised 3D Self-Portrait",
+    "category": "characters",
+    "tags": [
+      "Blender",
+      "3D modeliavimas"
+    ],
+    "cover": {
+      "src": "./media/y2k-portrait.webp",
+      "alt": "Mano Y2K stiliaus 3D autoportretas su šviesiais akinių rėmeliais",
+      "altEn": "My Y2K self-portrait with pale rectangular glasses",
+      "position": "center 35%"
+    },
+    "description": [
+      "„Blender“ programoje sukūriau Y2K stiliaus 3D autoportretą. Stambias drabužių klostes sumodeliavau, o smulkesnes nupiešiau tekstūrose, kad modelis primintų iliustraciją."
+    ],
+    "descriptionEn": [
+      "I created a Y2K-inspired 3D self-portrait in Blender. I modelled the larger folds in the clothes and painted the finer creases into the textures for an illustrated look."
+    ],
+    "galleries": [
+      {
+        "title": "Modelis iš visų pusių",
+        "titleEn": "Character turnaround",
+        "images": [
+          {
+            "src": "./media/y2k-angles.webp",
+            "alt": "Autoportretas iš aštuonių pusių",
+            "altEn": "Eight views of the full character"
+          }
+        ]
+      },
+      {
+        "title": "Tinklelis ir kūrimo etapai",
+        "titleEn": "Wireframe and process",
+        "images": [
+          {
+            "src": "./media/y2k-wire.webp",
+            "alt": "Modelio tinklelis iš trijų pusių",
+            "altEn": "Three views of the quad mesh"
+          },
+          {
+            "src": "./media/y2k-process.webp",
+            "alt": "Portreto tinklelis, forma be tekstūrų ir galutinis vaizdas",
+            "altEn": "Portrait wireframe, clay render and final colour"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "samurajai",
     "title": "Samurajų scena",
     "titleEn": "Samurai Scene",
@@ -354,58 +406,6 @@
             "src": "./media/character-model.webp",
             "alt": "Personažas neutralioje pozoje su matomu skeletu",
             "altEn": "Character in a neutral pose with the rig visible"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "y2k",
-    "title": "Y2K",
-    "subtitle": "Stilizuotas 3D autoportretas",
-    "subtitleEn": "Stylised 3D Self-Portrait",
-    "category": "characters",
-    "tags": [
-      "Blender",
-      "3D modeliavimas"
-    ],
-    "cover": {
-      "src": "./media/y2k-portrait.webp",
-      "alt": "Mano Y2K stiliaus 3D autoportretas su šviesiais akinių rėmeliais",
-      "altEn": "My Y2K self-portrait with pale rectangular glasses",
-      "position": "center 35%"
-    },
-    "description": [
-      "„Blender“ programoje sukūriau Y2K stiliaus 3D autoportretą. Stambias drabužių klostes sumodeliavau, o smulkesnes nupiešiau tekstūrose, kad modelis primintų iliustraciją."
-    ],
-    "descriptionEn": [
-      "I created a Y2K-inspired 3D self-portrait in Blender. I modelled the larger folds in the clothes and painted the finer creases into the textures for an illustrated look."
-    ],
-    "galleries": [
-      {
-        "title": "Modelis iš visų pusių",
-        "titleEn": "Character turnaround",
-        "images": [
-          {
-            "src": "./media/y2k-angles.webp",
-            "alt": "Autoportretas iš aštuonių pusių",
-            "altEn": "Eight views of the full character"
-          }
-        ]
-      },
-      {
-        "title": "Tinklelis ir kūrimo etapai",
-        "titleEn": "Wireframe and process",
-        "images": [
-          {
-            "src": "./media/y2k-wire.webp",
-            "alt": "Modelio tinklelis iš trijų pusių",
-            "altEn": "Three views of the quad mesh"
-          },
-          {
-            "src": "./media/y2k-process.webp",
-            "alt": "Portreto tinklelis, forma be tekstūrų ir galutinis vaizdas",
-            "altEn": "Portrait wireframe, clay render and final colour"
           }
         ]
       }

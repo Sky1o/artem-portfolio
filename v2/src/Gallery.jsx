@@ -15,7 +15,7 @@ function Preview({p, large=false}) {
     video.current?.pause()
     setPlaying(false)
   }
-  return <span className={'preview work-'+p.i+(large?' large':'')}
+  return <span className={'preview work-'+p.slug+(large?' large':'')}
     onPointerEnter={enter} onPointerLeave={exit}>
     <img alt={alt} src={p.poster} draggable="false"/>
     {p.video && <video ref={video} className={playing?'visible':''} playsInline muted loop
